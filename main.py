@@ -53,14 +53,14 @@ class PlacardCandidate:
 CANDIDATES: tuple[PlacardCandidate, ...] = (
     PlacardCandidate(
         key="ceiling_smoke_alarm",
-        artifact="9V ABS ceiling smoke alarm with broom-handle hush-button dents",
+        artifact="Injection-molded 9V ABS ceiling smoke alarm with broom-handle hush dents",
         text=(
-            "Molded from yellowed ABS plastic around a 9-volt battery bay, this 2026 "
-            "ceiling smoke alarm was engineered to detect house fires, though the crescent "
-            "dents across its hush button record years of broom handles jabbed upward "
-            "during routine toasting."
+            "Injection-molded in white ABS plastic around a 9-volt battery bay, this "
+            "2026 ceiling smoke alarm was engineered to detect house fires, though the "
+            "crescent dents across its hush button record years of broom handles jabbed "
+            "upward during routine toasting."
         ),
-        rubric=(10.0, 9.9, 9.9, 10.0, 9.8),
+        rubric=(10.0, 9.9, 10.0, 10.0, 9.9),
     ),
     PlacardCandidate(
         key="countertop_microwave_30sec",
@@ -79,10 +79,21 @@ CANDIDATES: tuple[PlacardCandidate, ...] = (
         text=(
             "Housed in enameled sheet steel behind a mesh-screened door, this 1,100-watt "
             "2026 countertop microwave reheated meals on a glass turntable and featured a "
-            "dedicated Popcorn key whose membrane survives unworn because every 2026 "
-            "popcorn bag forbade pressing it."
+            "dedicated Popcorn key whose membrane survives unworn because contemporary "
+            "popcorn bags forbade pressing it."
         ),
-        rubric=(9.8, 9.8, 9.8, 9.8, 9.5),
+        rubric=(9.8, 9.8, 9.8, 9.8, 9.6),
+    ),
+    PlacardCandidate(
+        key="spring_kitchen_tongs",
+        artifact="Brushed stainless locking kitchen tongs requiring two air-clicks before use",
+        text=(
+            "Stamped from brushed stainless steel with scalloped nylon jaws and a sliding "
+            "lock ring, these 2026 kitchen tongs turned food on hot pans only after the "
+            "cook aimed them into empty air and clicked them twice to verify they still "
+            "worked."
+        ),
+        rubric=(9.8, 9.6, 9.7, 9.8, 9.8),
     ),
     PlacardCandidate(
         key="wire_potato_masher",
@@ -143,6 +154,10 @@ def validate_placard(candidate: PlacardCandidate) -> list[str]:
         errors.append("contains semicolon, colon, or dash splice")
     if text.count(",") > 3:
         errors.append(f"comma count {text.count(',')} too high for crisp wall copy")
+    if text.count("2026") != 1:
+        errors.append(f"expected single 2026 reference, found {text.count('2026')}")
+    if len(text.split()) > 45:
+        errors.append(f"word count {len(text.split())} exceeds 45-word economy cap")
 
     lowered = text.lower()
     for term in WINK_OR_CLICHE_TERMS:
